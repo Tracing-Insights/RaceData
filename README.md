@@ -71,12 +71,15 @@ This repository automatically downloads and maintains up-to-date Formula 1 race 
 
 Latest .zip file at https://github.com/TracingInsights/RaceData/releases/latest/download/data.zip
 
+SQLite database at https://github.com/TracingInsights/RaceData/releases/latest/download/f1.sqlite
+
 Also available on HuggingFace Datasets at https://huggingface.co/datasets/tracinginsights/RaceData
 
 ## 📦 What's Included
 
-- **data/**: All dataset files from Kaggle
+- **data/**: All dataset files from Kaggle (CSV/JSON format)
 - **data.zip**: Consolidated archive of all data files
+- **data/f1.sqlite**: SQLite database with all tables for easy querying
 
 ## 📊 About the Data
 
@@ -390,6 +393,34 @@ This file contains information about the finishing status of a driver in a race.
 ### `virtual_safety_car_estimates.json`
 
 This file contains estimates of virtual safety car periods in races. The keys are the race names and the values are a list of lap numbers where a virtual safety car was active.
+
+## 🔧 Scripts
+
+This repository includes several Python scripts for data management:
+
+### `download_datasets.py`
+Downloads the latest F1 datasets from Kaggle and creates a consolidated `data.zip` archive.
+
+### `convert_to_sqlite.py`
+Converts all CSV and JSON files in the data directory to an SQLite database.
+
+Usage:
+```bash
+uv run python convert_to_sqlite.py --output data/f1.sqlite
+```
+
+### `deploy_to_turso.py`
+Deploys the SQLite database to Turso (requires `TURSO_API_TOKEN` and `TURSO_DB_NAME` environment variables).
+
+Usage:
+```bash
+export TURSO_API_TOKEN="your-token"
+export TURSO_DB_NAME="your-db-name"
+uv run python deploy_to_turso.py
+```
+
+### `upload_to_hf.py`
+Uploads the dataset files to HuggingFace Datasets (requires `HF_TOKEN` environment variable).
 
 ## Authors
 *   [@TracingInsights](https://github.com/TracingInsights)
