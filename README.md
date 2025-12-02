@@ -78,6 +78,53 @@ Also available on HuggingFace Datasets at https://huggingface.co/datasets/tracin
 - **data/**: All dataset files from Kaggle
 - **data.zip**: Consolidated archive of all data files
 
+## 🚀 Scripts
+
+### `download_datasets.py`
+Downloads F1 datasets from Kaggle and creates a consolidated zip archive.
+
+### `upload_to_hf.py`
+Uploads datasets to HuggingFace Hub.
+
+### `deploy_to_turso.py`
+Deploys a SQLite database to Turso's free-tier libSQL instance.
+
+#### Usage
+
+```bash
+# Set required environment variables
+export TURSO_API_TOKEN='your-turso-api-token'
+export TURSO_DB_NAME='your-database-name'
+
+# Optional: Set organization
+export TURSO_ORG='your-org-name'
+
+# Deploy database
+python deploy_to_turso.py
+
+# Dry run (test without making changes)
+python deploy_to_turso.py --dry-run
+
+# Custom database path
+python deploy_to_turso.py --db-path /path/to/f1.sqlite
+
+# Skip validation queries
+python deploy_to_turso.py --skip-validation
+```
+
+**Required:**
+- Turso CLI must be installed ([installation guide](https://docs.turso.tech/cli/installation))
+- SQLite3 must be available
+- `TURSO_API_TOKEN` environment variable
+- `TURSO_DB_NAME` environment variable
+
+**Features:**
+- Automatic database creation if it doesn't exist
+- Full schema, indexes, and data synchronization via SQL dump
+- Post-deployment validation queries including "wins from P3" analysis
+- Dry-run mode for testing
+- Configurable database paths for local and CI environments
+
 ## 📊 About the Data
 
 These datasets contain Formula 1 data from 1950 through the current season, including:
