@@ -77,6 +77,65 @@ Also available on HuggingFace Datasets at https://huggingface.co/datasets/tracin
 
 - **data/**: All dataset files from Kaggle
 - **data.zip**: Consolidated archive of all data files
+- **sql/**: SQLite database schema with normalized tables and indexes
+- **convert_to_sqlite.py**: CLI tool to convert CSV data to SQLite database
+
+## 🗄️ SQLite Database
+
+Convert the CSV data to a normalized SQLite database with foreign keys and analytical indexes:
+
+```bash
+python convert_to_sqlite.py
+```
+
+This creates `data/f1.sqlite` with:
+- **Normalized schema** with proper primary and foreign keys
+- **18 tables** covering all aspects of F1 data
+- **20+ analytical indexes** optimized for common queries
+- **Referential integrity** enforced through foreign key constraints
+- **614k+ lap times** efficiently stored for time-series analysis
+
+### Quick Start
+
+```bash
+# Create database with default settings
+python convert_to_sqlite.py
+
+# Custom paths
+python convert_to_sqlite.py --input data/ --output f1.sqlite
+
+# Run smoke tests
+python test_converter.py
+```
+
+### Example Queries
+
+```sql
+-- Top 10 drivers by total points
+SELECT 
+    d.surname || ', ' || d.forename as driver,
+    COUNT(DISTINCT r.raceId) as races,
+    SUM(CASE WHEN res.position = 1 THEN 1 ELSE 0 END) as wins,
+    SUM(res.points) as total_points
+FROM drivers d
+LEFT JOIN results res ON d.driverId = res.driverId
+LEFT JOIN races r ON res.raceId = r.raceId
+GROUP BY d.driverId
+ORDER BY total_points DESC
+LIMIT 10;
+
+-- Verstappen wins from grid position P3
+SELECT r.year, r.name, res.grid, res.position, c.name as team
+FROM results res
+JOIN races r ON res.raceId = r.raceId
+JOIN drivers d ON res.driverId = d.driverId
+JOIN constructors c ON res.constructorId = c.constructorId
+WHERE d.surname = 'Verstappen' AND d.forename = 'Max'
+  AND res.grid = 3 AND res.position = 1
+ORDER BY r.year;
+```
+
+See [`sql/README.md`](sql/README.md) for complete schema documentation and more examples.
 
 ## 📊 About the Data
 
