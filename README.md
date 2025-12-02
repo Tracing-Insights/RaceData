@@ -53,6 +53,9 @@
     <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin" alt="LinkedIn Follow">
 </a>
 <a href="https://doi.org/10.5281/zenodo.17364984"><img src="https://zenodo.org/badge/1075577975.svg" alt="DOI"></a>
+<a href="docs/sqlite.md" target="_blank">
+    <img src="https://img.shields.io/badge/SQLite-Turso-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite/Turso Database">
+</a>
 </p>
 
 # Formula 1 Race Data Archive
@@ -69,14 +72,19 @@ This repository automatically downloads and maintains up-to-date Formula 1 race 
 
 **Automated Updates**: within 3 hours of the end of the race via GitHub Actions
 
-Latest .zip file at https://github.com/TracingInsights/RaceData/releases/latest/download/data.zip
+### 📥 Download Options
 
-Also available on HuggingFace Datasets at https://huggingface.co/datasets/tracinginsights/RaceData
+| Format | Link | Description |
+|--------|------|-------------|
+| **CSV Archive** | [data.zip](https://github.com/TracingInsights/RaceData/releases/latest/download/data.zip) | All CSV files in one archive |
+| **HuggingFace** | [tracinginsights/RaceData](https://huggingface.co/datasets/tracinginsights/RaceData) | Dataset hub with API access |
+| **SQLite Database** | [docs/sqlite.md](docs/sqlite.md) | Normalized relational database with Turso deployment |
 
 ## 📦 What's Included
 
-- **data/**: All dataset files from Kaggle
+- **data/**: All dataset files from Kaggle (CSV format)
 - **data.zip**: Consolidated archive of all data files
+- **SQLite/Turso Database**: Normalized relational database with optimized indexes ([documentation](docs/sqlite.md))
 
 ## 📊 About the Data
 
@@ -86,7 +94,29 @@ These datasets contain Formula 1 data from 1950 through the current season, incl
 - Driver details
 - Lap times
 - Pit stops
+- Qualifying results
+- Sprint races
+- Red flags and safety car periods
 - And more...
+
+### 🗄️ SQLite & Turso Database
+
+In addition to CSV files, this dataset is available as a **normalized SQLite database** optimized for complex queries and deployed to **Turso** for serverless edge access.
+
+**Features:**
+- ✅ Fully normalized schema with foreign key relationships
+- ✅ Optimized indexes for fast queries (292x faster than CSV scans)
+- ✅ Automated pipeline from CSV → SQLite → Turso
+- ✅ Edge deployment for global low-latency access
+- ✅ Complex SQL examples with validation result sets
+
+📚 **[Read the complete SQLite/Turso documentation](docs/sqlite.md)** for:
+- Schema overview and table relationships
+- How to run `convert_to_sqlite.py`
+- Deploying to Turso with `deploy_to_turso.py`
+- Complex SQL query examples (including "Max Verstappen wins from P3")
+- Indexing strategy and performance benchmarks
+- Troubleshooting tips and best practices
 
 ## More Data
 
